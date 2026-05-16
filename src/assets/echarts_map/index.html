@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+<!-- <script src="jquery.js"></script> -->
+
+// var json = obj.ProvinceData.Hubei;           //湖北省地图数据
+
+
+<div id="main" style="width:600px;height:400px;"></div>
+<script src="echarts.min.js"></script>
+<script src="js/china-cities.js"></script>
+<script>
+
+var data = chinaCities
+
+console.log(data)
+
+
+
+// chinaCities
+
+echarts.registerMap('china', data);       //在echarts 中注册中国地图  
+
+var myChart = echarts.init(document.getElementById('main'));
+var option = {
+    baseOption: {
+        backgroundColor: '#000',
+        geo: {
+            map: 'china',
+        }
+    }
+}
+myChart.setOption(option);
+
+
+</script>
+
+
+</body>
+
+</html>
